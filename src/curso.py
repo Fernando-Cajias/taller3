@@ -86,5 +86,17 @@ class Curso:
             f"codigo='{self.codigo}', estudiantes={len(self._estudiantes)})"
         )
 
+    def get_estadisticas(self) -> dict:
+        """Retorna estadísticas completas del curso."""
+        return {
+            "total": len(self._estudiantes),
+            "aprobados": len(self.obtener_aprobados()),
+            "reprobados": len(self.obtener_reprobados()),
+            "promedio": self.calcular_promedio_curso(),
+            "tasa_aprobacion": round(
+                len(self.obtener_aprobados()) / len(self._estudiantes) * 100, 1
+            ) if self._estudiantes else 0.0
+        }
+
     def __repr__(self) -> str:
         return self.__str__()
