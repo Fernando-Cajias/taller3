@@ -35,9 +35,11 @@ class Estudiante:
         Raises:
             ValueError: Si la nota está fuera del rango válido.
         """
+        if not isinstance(nota, (int, float)):
+            raise TypeError("La nota debe ser un número.")
         if not (0 <= nota <= 10):
             raise ValueError("La nota debe estar entre 0 y 10.")
-        self._notas.append(nota)
+        self._notas.append(round(float(nota), 2))
 
     def calcular_promedio(self) -> float:
         """
