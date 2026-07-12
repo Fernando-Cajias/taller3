@@ -26,6 +26,7 @@ class Curso:
         self.nombre = nombre
         self.codigo = codigo
         self.creditos = creditos
+        self.max_estudiantes = 30
         self._estudiantes: List[Estudiante] = []
 
     def matricular_estudiante(self, estudiante: Estudiante) -> None:
@@ -85,6 +86,18 @@ class Curso:
             f"Curso(id={self.id}, nombre='{self.nombre}', "
             f"codigo='{self.codigo}', estudiantes={len(self._estudiantes)})"
         )
+
+    def get_estadisticas(self) -> dict:
+        """Retorna estadísticas completas del curso."""
+        return {
+            "total": len(self._estudiantes),
+            "aprobados": len(self.obtener_aprobados()),
+            "reprobados": len(self.obtener_reprobados()),
+            "promedio": self.calcular_promedio_curso(),
+            "tasa_aprobacion": round(
+                len(self.obtener_aprobados()) / len(self._estudiantes) * 100, 1
+            ) if self._estudiantes else 0.0
+        }
 
     def __repr__(self) -> str:
         return self.__str__()
