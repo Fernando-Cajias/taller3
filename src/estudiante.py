@@ -35,9 +35,11 @@ class Estudiante:
         Raises:
             ValueError: Si la nota está fuera del rango válido.
         """
+        if not isinstance(nota, (int, float)):
+            raise TypeError("La nota debe ser un número.")
         if not (0 <= nota <= 10):
             raise ValueError("La nota debe estar entre 0 y 10.")
-        self._notas.append(nota)
+        self._notas.append(round(float(nota), 2))
 
     def calcular_promedio(self) -> float:
         """
@@ -80,6 +82,11 @@ class Estudiante:
             f"Estudiante(id={self.id}, nombre='{self.nombre}', "
             f"carrera='{self.carrera}', promedio={self.calcular_promedio()})"
         )
+
+    def get_resumen(self) -> str:
+        """Retorna un resumen del estado académico del estudiante."""
+        estado = "APROBADO" if self.esta_aprobado() else "REPROBADO"
+        return f"{self.nombre} | Promedio: {self.calcular_promedio()} | {estado}"
 
     def __repr__(self) -> str:
         return self.__str__()

@@ -52,3 +52,19 @@ def test_from_dict():
     e = Estudiante.from_dict(data)
     assert e.nombre == "Luis"
     assert e.carrera == "DevOps"
+
+
+def test_get_resumen_aprobado():
+    e = Estudiante(1, "Ana", "ana@email.com", "Sistemas")
+    e.agregar_nota(9.0)
+    resumen = e.get_resumen()
+    assert "APROBADO" in resumen
+    assert "Ana" in resumen
+
+
+def test_get_resumen_reprobado():
+    e = Estudiante(1, "Pedro", "pedro@email.com", "Sistemas")
+    e.agregar_nota(4.0)
+    resumen = e.get_resumen()
+    assert "REPROBADO" in resumen
+
