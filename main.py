@@ -7,7 +7,7 @@ from src.curso import Curso
 
 
 def main():
-    print("=== Sistema Academico v1.0 ===\n")
+    print("=== Sistema Academico - Control de Versiones v1.0 ===\n")
 
     # Crear curso (Estudiante A - Fernando-Cajias)
     curso = Curso(1, "DevOps y Control de Versiones", "DEV-515", 4)
