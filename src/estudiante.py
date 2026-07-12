@@ -81,5 +81,10 @@ class Estudiante:
             f"carrera='{self.carrera}', promedio={self.calcular_promedio()})"
         )
 
+    def get_resumen(self) -> str:
+        """Retorna un resumen del estado académico del estudiante."""
+        estado = "APROBADO" if self.esta_aprobado() else "REPROBADO"
+        return f"{self.nombre} | Promedio: {self.calcular_promedio()} | {estado}"
+
     def __repr__(self) -> str:
         return self.__str__()
