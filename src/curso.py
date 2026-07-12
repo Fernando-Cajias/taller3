@@ -26,6 +26,7 @@ class Curso:
         self.nombre = nombre
         self.codigo = codigo
         self.creditos = creditos
+        self.max_estudiantes = 30
         self._estudiantes: List[Estudiante] = []
 
     def matricular_estudiante(self, estudiante: Estudiante) -> None:
